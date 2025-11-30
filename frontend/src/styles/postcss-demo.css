@@ -1,0 +1,200 @@
+/* PostCSS Demo - Advanced CSS Processing */
+
+/* Import other CSS files */
+@import './variables.css';
+
+/* CSS Variables with postcss-custom-properties */
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #64748b;
+  --font-size-base: 16px;
+  --spacing-unit: 8px;
+}
+
+/* Simple variables with postcss-simple-vars */
+$card-padding: calc(var(--spacing-unit) * 2);
+$card-radius: 8px;
+$transition-speed: 0.3s;
+
+/* Mixins with postcss-mixins */
+@define-mixin button-base {
+  padding: $card-padding;
+  border-radius: $card-radius;
+  font-weight: 600;
+  transition: all $transition-speed ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+@define-mixin button-variant($bg-color, $text-color: white) {
+  background-color: $bg-color;
+  color: $text-color;
+  
+  &:hover {
+    background-color: darken($bg-color, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Nested selectors with postcss-nested */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $card-padding;
+  
+  &.fluid {
+    max-width: none;
+  }
+  
+  .header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: calc(var(--spacing-unit) * 3);
+    border-radius: $card-radius;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    
+    h1 {
+      color: white;
+      font-size: calc(var(--font-size-base) * 2);
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: calc(var(--font-size-base) * 1.125);
+      margin-top: calc(var(--spacing-unit) / 2);
+    }
+  }
+  
+  .content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: calc(var(--spacing-unit) * 2);
+    
+    .card {
+      background: white;
+      padding: $card-padding;
+      border-radius: $card-radius;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform $transition-speed ease;
+      
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+      
+      .card-title {
+        font-size: calc(var(--font-size-base) * 1.25);
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: calc(var(--spacing-unit) * 1.5);
+      }
+      
+      .card-content {
+        color: var(--secondary-color);
+        line-height: 1.6;
+        
+        p {
+          margin-bottom: calc(var(--spacing-unit) * 1.25);
+          
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+      
+      .card-actions {
+        margin-top: calc(var(--spacing-unit) * 2);
+        display: flex;
+        gap: calc(var(--spacing-unit) * 1.25);
+        
+        .btn {
+          @mixin button-base;
+          
+          &.btn-primary {
+            @mixin button-variant(var(--primary-color));
+          }
+          
+          &.btn-secondary {
+            @mixin button-variant(var(--secondary-color));
+          }
+          
+          &.btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            
+            &:hover {
+              background: var(--primary-color);
+              color: white;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive design with nested media queries */
+.responsive-grid {
+  display: grid;
+  gap: calc(var(--spacing-unit) * 1.5);
+  
+  /* Mobile first */
+  grid-template-columns: 1fr;
+  
+  /* Tablet */
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Desktop */
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Large desktop */
+  @media (min-width: 1280px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Advanced animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* CSS Grid with custom properties */
+.grid-layout {
+  display: grid;
+  gap: var(--grid-gap, calc(var(--spacing-unit) * 2));
+  grid-template-columns: var(--grid-columns, repeat(auto-fit, minmax(250px, 1fr)));
+  
+  &.compact {
+    --grid-gap: calc(var(--spacing-unit) * 1.25);
+    --grid-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  &.spacious {
+    --grid-gap: calc(var(--spacing-unit) * 3);
+    --grid-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}

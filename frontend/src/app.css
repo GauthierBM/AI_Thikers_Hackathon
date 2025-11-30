@@ -1,0 +1,490 @@
+/* Material Design with Cyberpunk Accents */
+
+:root {
+  /* Material Design base colors */
+  --md-primary: #121212;
+  --md-surface: #1e1e1e;
+  --md-surface-variant: #2a2a2a;
+  --md-background: #000000;
+  --md-error: #cf6679;
+  --md-on-primary: #ffffff;
+  --md-on-surface: #e0e0e0;
+  --md-on-surface-variant: #c0c0c0;
+  
+  /* Cyberpunk accent colors */
+  --cyber-green: #00ff41;
+  --cyber-cyan: #00ffff;
+  --cyber-pink: #ff0080;
+  --cyber-purple: #9d00ff;
+  --cyber-yellow: #ffff00;
+  
+  /* Material elevation shadows */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --shadow-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --shadow-4: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  --shadow-5: 0 19px 38px rgba(0, 0, 0, 0.30), 0 15px 12px rgba(0, 0, 0, 0.22);
+}
+
+body {
+  background: var(--md-background);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--md-on-surface);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material Design surface with cyberpunk grid overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 65, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-move 15s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes grid-move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* Material typography with cyberpunk accents */
+h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--md-on-primary);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+  position: relative;
+}
+
+/* Cyberpunk accent for main title */
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyber-green), var(--cyber-cyan), var(--cyber-pink));
+  border-radius: 2px;
+  box-shadow: 0 0 20px var(--cyber-green);
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--md-on-surface);
+  margin-bottom: 1rem;
+  letter-spacing: 0.25px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--md-on-surface);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.25px;
+}
+
+/* Material card with cyberpunk borders */
+.container {
+  background: var(--md-surface);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  box-shadow: var(--shadow-3);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Cyberpunk accent line */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyber-green), var(--cyber-cyan), var(--cyber-pink));
+  animation: scan-line 4s linear infinite;
+}
+
+@keyframes scan-line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.container:hover {
+  box-shadow: var(--shadow-4);
+  border-color: rgba(0, 255, 255, 0.4);
+}
+
+/* Material button with cyberpunk accents */
+.button {
+  background: var(--md-surface-variant);
+  color: var(--cyber-green);
+  border: none;
+  border-radius: 20px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-2);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect */
+.button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 255, 65, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.button:hover {
+  background: rgba(0, 255, 65, 0.1);
+  color: var(--cyber-cyan);
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--shadow-3), 0 0 20px rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-2);
+}
+
+/* Material text field with cyberpunk focus */
+input, textarea, select {
+  background: var(--md-surface-variant);
+  color: var(--md-on-surface);
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 4px 4px 0 0;
+  padding: 1rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.23);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--md-on-surface-variant);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--cyber-cyan);
+  box-shadow: inset 0 -2px 0 var(--cyber-cyan), 0 0 20px rgba(0, 255, 255, 0.2);
+  background: rgba(0, 255, 255, 0.05);
+}
+
+/* Material card component */
+.card {
+  background: var(--md-surface);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(0, 255, 65, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-2);
+  border-color: rgba(0, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Material message with cyberpunk variants */
+.message {
+  background: var(--md-surface-variant);
+  color: var(--md-on-surface);
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow-1);
+  border-left: 4px solid var(--cyber-green);
+}
+
+.message.success {
+  background: rgba(0, 255, 65, 0.1);
+  border-left-color: var(--cyber-green);
+  color: var(--cyber-green);
+  box-shadow: var(--shadow-2), 0 0 10px rgba(0, 255, 65, 0.2);
+}
+
+.message.error {
+  background: rgba(255, 0, 128, 0.1);
+  border-left-color: var(--cyber-pink);
+  color: var(--cyber-pink);
+  box-shadow: var(--shadow-2), 0 0 10px rgba(255, 0, 128, 0.2);
+}
+
+.message.info {
+  background: rgba(0, 255, 255, 0.1);
+  border-left-color: var(--cyber-cyan);
+  color: var(--cyber-cyan);
+  box-shadow: var(--shadow-2), 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+/* Material chip with cyberpunk style */
+.ingredient-pill {
+  background: var(--md-surface-variant) !important;
+  color: var(--cyber-green) !important;
+  border: 1px solid rgba(0, 255, 65, 0.3) !important;
+  border-radius: 16px !important;
+  padding: 0.5rem 1rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: 0.25px !important;
+  box-shadow: var(--shadow-1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-family: inherit !important;
+  margin: 0.25rem !important;
+}
+
+.ingredient-pill:hover {
+  background: rgba(0, 255, 65, 0.1) !important;
+  border-color: var(--cyber-cyan) !important;
+  color: var(--cyber-cyan) !important;
+  box-shadow: var(--shadow-2), 0 0 15px rgba(0, 255, 255, 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Recipe cards with material design */
+.recipe-card {
+  background: var(--md-surface) !important;
+  border: 1px solid rgba(0, 255, 65, 0.1) !important;
+  color: var(--md-on-surface) !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  box-shadow: var(--shadow-1) !important;
+}
+
+.recipe-card:hover {
+  border-color: rgba(0, 255, 255, 0.3) !important;
+  box-shadow: var(--shadow-2), 0 0 15px rgba(0, 255, 255, 0.2) !important;
+}
+
+/* Material loading spinner */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 255, 65, 0.2);
+  border-top-color: var(--cyber-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Material typography scale */
+p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--md-on-surface-variant);
+  margin: 0 0 1rem 0;
+}
+
+/* Material states */
+:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Responsive design with Material breakpoints */
+@media (max-width: 840px) {
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 0.5rem;
+    padding: 1rem;
+    border-radius: 0;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .button {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+  
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* Material elevation transitions */
+.elevation-1 { box-shadow: var(--shadow-1); }
+.elevation-2 { box-shadow: var(--shadow-2); }
+.elevation-3 { box-shadow: var(--shadow-3); }
+.elevation-4 { box-shadow: var(--shadow-4); }
+.elevation-5 { box-shadow: var(--shadow-5); }
+
+/* Emoji Picker Button */
+.emoji-picker-btn {
+  background: var(--md-surface-variant);
+  color: var(--cyber-green);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-1);
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emoji-picker-btn:hover:not(:disabled) {
+  background: rgba(0, 255, 65, 0.1);
+  color: var(--cyber-cyan);
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--shadow-2), 0 0 15px rgba(0, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.emoji-picker-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-1);
+}
+
+.emoji-picker-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  color: var(--md-on-surface-variant);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Custom Emoji Generator Button */
+.custom-emoji-btn {
+  background: var(--md-surface-variant);
+  color: var(--cyber-pink);
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-1);
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-emoji-btn:hover:not(:disabled) {
+  background: rgba(255, 0, 128, 0.1);
+  color: var(--cyber-pink);
+  border-color: var(--cyber-pink);
+  box-shadow: var(--shadow-2), 0 0 15px rgba(255, 0, 128, 0.3);
+  transform: translateY(-1px);
+}
+
+.custom-emoji-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-1);
+}
+
+.custom-emoji-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  color: var(--md-on-surface-variant);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Chef Battle Launch Button */
+.chef-battle-launch-btn {
+  width: 100%;
+  padding: 1.25rem;
+  background: linear-gradient(135deg, var(--cyber-pink), var(--cyber-green), var(--cyber-cyan));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 5px 20px rgba(255, 0, 128, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chef-battle-launch-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.chef-battle-launch-btn:hover::before {
+  left: 100%;
+}
+
+.chef-battle-launch-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 0, 128, 0.5);
+  background: linear-gradient(135deg, var(--cyber-green), var(--cyber-pink), var(--cyber-cyan));
+}
+
+.chef-battle-launch-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+}

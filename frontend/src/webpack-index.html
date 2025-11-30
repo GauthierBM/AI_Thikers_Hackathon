@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fridge Ingredient Query App</title>
+    <link rel="icon" href="/favicon.png" />
+    <style>
+        body { 
+            background: #000000; 
+            color: white; 
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        #app { 
+            padding: 20px; 
+            font-size: 18px;
+            min-height: 100vh;
+        }
+        .error {
+            padding: 20px;
+            background: #ff0080;
+            color: white;
+            font-size: 18px;
+            margin: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        // Create isolated execution context
+        (function() {
+            'use strict';
+            
+            // Override console methods to suppress extension errors
+            const originalError = console.error;
+            const originalWarn = console.warn;
+            
+            console.error = function(...args) {
+                const message = args.join(' ');
+                if (message.includes('moz-extension://') || message.includes('Time is not defined')) {
+                    return; // Suppress extension errors
+                }
+                originalError.apply(console, args);
+            };
+            
+            console.warn = function(...args) {
+                const message = args.join(' ');
+                if (message.includes('moz-extension://') || message.includes('Time is not defined')) {
+                    return; // Suppress extension warnings
+                }
+                originalWarn.apply(console, args);
+            };
+            
+            // Multiple layers of error handling
+            function safeExecute(fn, errorMessage) {
+                try {
+                    return fn();
+                } catch (error) {
+                    console.error('Safe execution failed:', error);
+                    const app = document.getElementById('app');
+                    if (app) {
+                        app.innerHTML = '<div class="error">❌ ' + errorMessage + ': ' + error.message + '</div>';
+                    }
+                    return null;
+                }
+            }
+            
+            // Global error handler with aggressive filtering
+            window.addEventListener('error', function(event) {
+                const errorStr = event.error ? event.error.toString() : '';
+                const filename = event.filename || '';
+                
+                // Block all extension-related errors
+                if (filename.includes('moz-extension://') || 
+                    errorStr.includes('Time is not defined') ||
+                    errorStr.includes('moz-extension://') ||
+                    filename.includes('userscript')) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return false;
+                }
+                return true;
+            }, true);
+            
+            // Catch unhandled promise rejections
+            window.addEventListener('unhandledrejection', function(event) {
+                const reason = event.reason ? event.reason.toString() : '';
+                if (reason.includes('moz-extension://') || reason.includes('Time is not defined')) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return false;
+                }
+                return true;
+            }, true);
+            
+            // Load main.js with timeout and retry
+            function loadMainScript() {
+                return safeExecute(function() {
+                    console.log('Starting to load main.js...');
+                    
+                    const script = document.createElement('script');
+                    script.src = 'main.js';
+                    script.async = false; // Ensure synchronous execution
+                    
+                    const timeout = setTimeout(function() {
+                        console.error('Script loading timeout');
+                        const app = document.getElementById('app');
+                        if (app) {
+                            app.innerHTML = '<div class="error">❌ SCRIPT LOADING TIMEOUT</div>';
+                        }
+                    }, 10000);
+                    
+                    script.onload = function() {
+                        clearTimeout(timeout);
+                        console.log('Main.js loaded successfully');
+                    };
+                    
+                    script.onerror = function() {
+                        clearTimeout(timeout);
+                        console.error('Failed to load main.js');
+                        const app = document.getElementById('app');
+                        if (app) {
+                            app.innerHTML = '<div class="error">❌ FAILED TO LOAD MAIN.JS</div>';
+                        }
+                    };
+                    
+                    document.head.appendChild(script);
+                    return true;
+                }, 'SCRIPT INITIALIZATION FAILED');
+            }
+            
+            // Initialize app with delay to let extension errors pass
+            setTimeout(function() {
+                safeExecute(loadMainScript, 'APP INITIALIZATION FAILED');
+            }, 500);
+            
+        })();
+    </script>
+</body>
+</html>

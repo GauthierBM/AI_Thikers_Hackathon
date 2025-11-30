@@ -1,0 +1,138 @@
+<script>
+  let message = '';
+  let loading = false;
+
+  async function fetchMessage() {
+    loading = true;
+    try {
+      const response = await fetch('http://localhost:8000/api/hello/');
+      const data = await response.json();
+      message = data.message;
+    } catch (error) {
+      message = 'Error connecting to backend: ' + error.message;
+    } finally {
+      loading = false;
+    }
+  }
+
+  fetchMessage();
+</script>
+
+template(lang="pug")
+  .container
+    h1 Svelte + Django Docker App
+    
+    p Welcome to your Docker-hosted application with Svelte frontend and Django backend!
+    
+    .api-section
+      h2 Backend API Test
+      p This demonstrates the connection between Svelte frontend and Django backend.
+      
+      .message-box
+        if loading
+          p Loading message from backend...
+        else if message
+          p Backend response: 
+            strong {{message}}
+        else
+          p No message received
+          
+      button(on:click={fetchMessage}) Refresh Message
+    
+    .features
+      h2 Technology Stack
+      .tech-grid
+        .tech-item
+          h3 Frontend
+          ul
+            li Svelte (with Pug templates)
+            li Vite + Webpack (dual build)
+            li TypeScript
+            li CSS3
+        .tech-item
+          h3 Backend  
+          ul
+            li Django REST Framework
+            li PostgreSQL
+            li Python
+            li CORS enabled
+        .tech-item
+          h3 DevOps
+          ul
+            li Docker containers
+            li Auto-rebuild
+            li Hot reload
+            li Cross-platform
+
+style
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .api-section {
+    background: #f5f5f5;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+  }
+  
+  .message-box {
+    background: white;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+    border-left: 4px solid #007bff;
+  }
+  
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #0056b3;
+  }
+  
+  .features {
+    margin-top: 2rem;
+  }
+  
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .tech-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+  }
+  
+  .tech-item h3 {
+    margin-top: 0;
+    color: #495057;
+  }
+  
+  .tech-item ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  .tech-item li {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .tech-item li:last-child {
+    border-bottom: none;
+  }

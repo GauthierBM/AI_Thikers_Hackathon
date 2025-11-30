@@ -1,0 +1,531 @@
+{
+  "recipes": [
+    {
+      "id": "chicken_stir_fry",
+      "name": "🍗 Chicken Stir-Fry",
+      "ingredients": ["chicken", "vegetables", "soy sauce", "garlic", "oil"],
+      "quantities": {
+        "chicken": "500g",
+        "vegetables": "200g mixed",
+        "soy sauce": "3 tbsp",
+        "garlic": "3 cloves",
+        "oil": "2 tbsp"
+      },
+      "preparation": {
+        "steps": [
+          "Cut chicken into bite-sized pieces",
+          "Heat oil in wok over high heat",
+          "Add chicken and cook until golden",
+          "Add vegetables and stir-fry for 3-4 minutes",
+          "Add garlic and soy sauce",
+          "Toss everything together and serve hot"
+        ],
+        "total_time": "25 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "chicken_soup",
+      "name": "🥘 Chicken Soup",
+      "ingredients": ["chicken", "vegetables", "herbs", "water", "salt"],
+      "quantities": {
+        "chicken": "1 whole chicken",
+        "vegetables": "300g mixed carrots, celery, onion",
+        "herbs": "2 bay leaves, fresh thyme",
+        "water": "2 liters",
+        "salt": "1 tsp"
+      },
+      "preparation": {
+        "steps": [
+          "Place chicken in large pot with water",
+          "Add vegetables and herbs",
+          "Bring to boil, then reduce heat",
+          "Simmer for 1.5 hours",
+          "Remove chicken, shred meat",
+          "Return meat to soup, season with salt",
+          "Serve hot with bread"
+        ],
+        "total_time": "2 hours",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "chicken_pizza",
+      "name": "🍕 Chicken Pizza",
+      "ingredients": ["chicken", "pizza dough", "cheese", "tomato sauce", "oregano"],
+      "quantities": {
+        "chicken": "300g cooked and shredded",
+        "pizza dough": "1 large",
+        "cheese": "200g mozzarella",
+        "tomato sauce": "1 cup",
+        "oregano": "1 tsp"
+      },
+      "preparation": {
+        "steps": [
+          "Preheat oven to 220°C",
+          "Roll out pizza dough",
+          "Spread tomato sauce evenly",
+          "Add shredded chicken",
+          "Top with cheese and oregano",
+          "Bake for 12-15 minutes",
+          "Slice and serve hot"
+        ],
+        "total_time": "30 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "chicken_pasta",
+      "name": "🍝 Chicken Pasta",
+      "ingredients": ["chicken", "pasta", "cream", "parmesan", "garlic"],
+      "quantities": {
+        "chicken": "400g breast",
+        "pasta": "400g fettuccine",
+        "cream": "200ml heavy cream",
+        "parmesan": "100g grated",
+        "garlic": "3 cloves"
+      },
+      "preparation": {
+        "steps": [
+          "Cook pasta according to package directions",
+          "Season and grill chicken, then slice",
+          "Sauté garlic in butter",
+          "Add cream, simmer for 2 minutes",
+          "Add parmesan and stir until melted",
+          "Toss with pasta and chicken",
+          "Serve with extra parmesan"
+        ],
+        "total_time": "25 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "chicken_tacos",
+      "name": "🌮 Chicken Tacos",
+      "ingredients": ["chicken", "tortillas", "cheese", "lettuce", "tomato"],
+      "quantities": {
+        "chicken": "500g seasoned",
+        "tortillas": "8 corn tortillas",
+        "cheese": "150g cheddar",
+        "lettuce": "2 cups shredded",
+        "tomato": "2 diced"
+      },
+      "preparation": {
+        "steps": [
+          "Season chicken with taco spices",
+          "Grill or pan-fry chicken",
+          "Slice chicken into strips",
+          "Warm tortillas",
+          "Fill tortillas with chicken",
+          "Top with cheese, lettuce, tomato",
+          "Serve with salsa and sour cream"
+        ],
+        "total_time": "20 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "fried_rice",
+      "name": "🍚 Fried Rice",
+      "ingredients": ["rice", "eggs", "vegetables", "soy sauce", "oil"],
+      "quantities": {
+        "rice": "3 cups cooked day-old rice",
+        "eggs": "2 large",
+        "vegetables": "1 cup mixed peas, carrots, corn",
+        "soy sauce": "3 tbsp",
+        "oil": "2 tbsp"
+      },
+      "preparation": {
+        "steps": [
+          "Heat oil in large wok or pan",
+          "Add eggs and scramble quickly",
+          "Add vegetables and stir-fry for 2 minutes",
+          "Add rice and break up clumps",
+          "Add soy sauce and toss well",
+          "Cook for 3-4 minutes until heated through",
+          "Serve hot"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "rice_pilaf",
+      "name": "🥘 Rice Pilaf",
+      "ingredients": ["rice", "broth", "onion", "butter", "spices"],
+      "quantities": {
+        "rice": "2 cups basmati",
+        "broth": "4 cups chicken or vegetable",
+        "onion": "1 large diced",
+        "butter": "3 tbsp",
+        "spices": "1 tsp cumin, 1/2 tsp turmeric"
+      },
+      "preparation": {
+        "steps": [
+          "Melt butter in pot over medium heat",
+          "Sauté onion until translucent",
+          "Add spices and toast for 30 seconds",
+          "Add rice and stir for 2 minutes",
+          "Add broth, bring to boil",
+          "Reduce heat, cover and simmer 15 minutes",
+          "Let rest 5 minutes, then fluff with fork"
+        ],
+        "total_time": "25 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "tomato_salad",
+      "name": "🍅 Tomato Salad",
+      "ingredients": ["tomato", "mozzarella", "basil", "olive oil", "balsamic"],
+      "quantities": {
+        "tomato": "4 large ripe tomatoes",
+        "mozzarella": "200g fresh",
+        "basil": "1 cup fresh leaves",
+        "olive oil": "3 tbsp",
+        "balsamic": "1 tbsp"
+      },
+      "preparation": {
+        "steps": [
+          "Slice tomatoes and arrange on plate",
+          "Tear mozzarella and add to tomatoes",
+          "Scatter basil leaves over top",
+          "Drizzle with olive oil and balsamic",
+          "Season with salt and pepper",
+          "Let marinate 10 minutes",
+          "Serve at room temperature"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "tomato_soup",
+      "name": "🍲 Tomato Soup",
+      "ingredients": ["tomato", "onion", "garlic", "broth", "cream"],
+      "quantities": {
+        "tomato": "2kg ripe tomatoes",
+        "onion": "1 large",
+        "garlic": "4 cloves",
+        "broth": "2 cups vegetable",
+        "cream": "100ml heavy cream"
+      },
+      "preparation": {
+        "steps": [
+          "Roast tomatoes with onion and garlic at 200°C for 30 minutes",
+          "Transfer to pot with broth",
+          "Simmer for 15 minutes",
+          "Blend until smooth",
+          "Add cream and stir well",
+          "Season with salt and pepper",
+          "Serve hot with crusty bread"
+        ],
+        "total_time": "1 hour",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "scrambled_eggs",
+      "name": "🍳 Scrambled Eggs",
+      "ingredients": ["eggs", "butter", "milk", "salt", "pepper"],
+      "quantities": {
+        "eggs": "4 large",
+        "butter": "2 tbsp",
+        "milk": "2 tbsp",
+        "salt": "1/4 tsp",
+        "pepper": "1/4 tsp"
+      },
+      "preparation": {
+        "steps": [
+          "Crack eggs into bowl",
+          "Add milk, salt, and pepper",
+          "Whisk until well combined",
+          "Melt butter in non-stick pan over medium heat",
+          "Pour in eggs and stir gently",
+          "Cook until soft curds form",
+          "Serve immediately with toast"
+        ],
+        "total_time": "10 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "omelette",
+      "name": "🥚 Omelette",
+      "ingredients": ["eggs", "cheese", "vegetables", "butter", "herbs"],
+      "quantities": {
+        "eggs": "3 large",
+        "cheese": "50g grated cheddar",
+        "vegetables": "1/2 cup diced bell peppers",
+        "butter": "1 tbsp",
+        "herbs": "1 tbsp fresh parsley"
+      },
+      "preparation": {
+        "steps": [
+          "Whisk eggs with salt and pepper",
+          "Sauté vegetables in butter until soft",
+          "Pour eggs over vegetables in pan",
+          "Cook until edges set",
+          "Sprinkle cheese on one half",
+          "Fold omelette in half",
+          "Slide onto plate and garnish with herbs"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "grilled_cheese",
+      "name": "🧀 Grilled Cheese",
+      "ingredients": ["bread", "cheese", "butter"],
+      "quantities": {
+        "bread": "2 slices white bread",
+        "cheese": "2 slices cheddar",
+        "butter": "2 tbsp softened"
+      },
+      "preparation": {
+        "steps": [
+          "Butter one side of each bread slice",
+          "Place cheese between bread, buttered sides out",
+          "Heat skillet over medium heat",
+          "Cook sandwich 3-4 minutes per side",
+          "Press down gently with spatula",
+          "Cook until golden brown and cheese melted",
+          "Serve hot"
+        ],
+        "total_time": "10 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "beef_steak",
+      "name": "🥩 Beef Steak",
+      "ingredients": ["beef", "salt", "pepper", "oil", "garlic"],
+      "quantities": {
+        "beef": "1 ribeye steak (300g)",
+        "salt": "1 tsp",
+        "pepper": "1 tsp",
+        "oil": "1 tbsp",
+        "garlic": "2 cloves crushed"
+      },
+      "preparation": {
+        "steps": [
+          "Remove steak from fridge 30 minutes before cooking",
+          "Pat dry and season generously with salt and pepper",
+          "Heat oil in cast iron pan until smoking",
+          "Add steak and cook 3-4 minutes per side",
+          "Add garlic and butter to pan",
+          "Baste steak with garlic butter",
+          "Rest 5 minutes before slicing"
+        ],
+        "total_time": "20 minutes",
+        "difficulty": "hard"
+      }
+    },
+    {
+      "id": "beef_burger",
+      "name": "🍔 Beef Burger",
+      "ingredients": ["beef", "bun", "cheese", "lettuce", "tomato"],
+      "quantities": {
+        "beef": "200g ground beef",
+        "bun": "1 brioche bun",
+        "cheese": "1 slice cheddar",
+        "lettuce": "2 leaves",
+        "tomato": "2 slices"
+      },
+      "preparation": {
+        "steps": [
+          "Form ground beef into patty",
+          "Season with salt and pepper",
+          "Grill or pan-fry 3-4 minutes per side",
+          "Add cheese in last minute of cooking",
+          "Toast bun lightly",
+          "Assemble with lettuce, tomato, and patty",
+          "Serve with fries"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "grilled_fish",
+      "name": "🐟 Grilled Fish",
+      "ingredients": ["fish", "lemon", "herbs", "olive oil", "garlic"],
+      "quantities": {
+        "fish": "2 fillets (200g each)",
+        "lemon": "1 whole",
+        "herbs": "2 tbsp fresh dill",
+        "olive oil": "2 tbsp",
+        "garlic": "2 cloves minced"
+      },
+      "preparation": {
+        "steps": [
+          "Pat fish dry and season with salt",
+          "Mix oil, garlic, herbs, and lemon juice",
+          "Brush mixture on fish",
+          "Preheat grill to medium-high",
+          "Grill fish 4-5 minutes per side",
+          "Squeeze fresh lemon over fish",
+          "Serve with vegetables"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "french_fries",
+      "name": "🍟 French Fries",
+      "ingredients": ["potato", "oil", "salt"],
+      "quantities": {
+        "potato": "4 large potatoes",
+        "oil": "for deep frying",
+        "salt": "to taste"
+      },
+      "preparation": {
+        "steps": [
+          "Peel and cut potatoes into strips",
+          "Soak in cold water for 30 minutes",
+          "Dry thoroughly with paper towels",
+          "Heat oil to 160°C",
+          "Fry potatoes for 6-8 minutes",
+          "Remove and drain",
+          "Increase heat to 190°C and fry again until golden",
+          "Season with salt and serve hot"
+        ],
+        "total_time": "45 minutes",
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "mashed_potatoes",
+      "name": "🥔 Mashed Potatoes",
+      "ingredients": ["potato", "butter", "milk", "salt", "pepper"],
+      "quantities": {
+        "potato": "1kg potatoes",
+        "butter": "4 tbsp",
+        "milk": "1/2 cup warm",
+        "salt": "1 tsp",
+        "pepper": "1/2 tsp"
+      },
+      "preparation": {
+        "steps": [
+          "Peel and dice potatoes",
+          "Boil in salted water until tender",
+          "Drain well and return to pot",
+          "Add butter and mash",
+          "Gradually add warm milk",
+          "Beat until smooth and creamy",
+          "Season with salt and pepper"
+        ],
+        "total_time": "25 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "garlic_bread",
+      "name": "🧄 Garlic Bread",
+      "ingredients": ["bread", "garlic", "butter", "parsley", "parmesan"],
+      "quantities": {
+        "bread": "1 baguette",
+        "garlic": "4 cloves minced",
+        "butter": "4 tbsp softened",
+        "parsley": "2 tbsp chopped",
+        "parmesan": "2 tbsp grated"
+      },
+      "preparation": {
+        "steps": [
+          "Mix butter, garlic, parsley, and parmesan",
+          "Slice baguette diagonally",
+          "Spread garlic butter on each slice",
+          "Arrange on baking sheet",
+          "Bake at 180°C for 10 minutes",
+          "Broil for 1-2 minutes until golden",
+          "Serve hot"
+        ],
+        "total_time": "15 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "spaghetti",
+      "name": "🍝 Spaghetti",
+      "ingredients": ["pasta", "tomato", "garlic", "basil", "olive oil"],
+      "quantities": {
+        "pasta": "400g spaghetti",
+        "tomato": "4 ripe tomatoes",
+        "garlic": "3 cloves",
+        "basil": "1 cup fresh leaves",
+        "olive oil": "3 tbsp"
+      },
+      "preparation": {
+        "steps": [
+          "Cook spaghetti in salted boiling water",
+          "Meanwhile, heat olive oil and sauté garlic",
+          "Add chopped tomatoes and cook 10 minutes",
+          "Season with salt and pepper",
+          "Drain pasta, reserving some water",
+          "Toss pasta with tomato sauce",
+          "Add basil and serve with parmesan"
+        ],
+        "total_time": "20 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "pancakes",
+      "name": "🥞 Pancakes",
+      "ingredients": ["flour", "milk", "egg", "butter", "sugar"],
+      "quantities": {
+        "flour": "2 cups all-purpose",
+        "milk": "1.5 cups",
+        "egg": "2 large",
+        "butter": "2 tbsp melted",
+        "sugar": "2 tbsp"
+      },
+      "preparation": {
+        "steps": [
+          "Mix flour and sugar in bowl",
+          "Whisk in milk and eggs until smooth",
+          "Stir in melted butter",
+          "Let batter rest 10 minutes",
+          "Heat griddle over medium heat",
+          "Pour 1/4 cup batter per pancake",
+          "Cook until bubbles form, then flip",
+          "Cook until golden and serve with syrup"
+        ],
+        "total_time": "20 minutes",
+        "difficulty": "easy"
+      }
+    },
+    {
+      "id": "milkshake",
+      "name": "🥤 Milkshake",
+      "ingredients": ["milk", "ice cream", "chocolate", "whipped cream"],
+      "quantities": {
+        "milk": "1 cup",
+        "ice cream": "3 scoops vanilla",
+        "chocolate": "2 tbsp syrup",
+        "whipped cream": "for topping"
+      },
+      "preparation": {
+        "steps": [
+          "Add ice cream to blender",
+          "Pour in milk",
+          "Add chocolate syrup",
+          "Blend until smooth and creamy",
+          "Pour into tall glass",
+          "Top with whipped cream",
+          "Drizzle with extra chocolate and serve"
+        ],
+        "total_time": "5 minutes",
+        "difficulty": "easy"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "2.1.0",
+    "description": "Structured recipe database with ingredients, quantities, and detailed preparation steps",
+    "total_recipes": 22,
+    "last_updated": "2025-11-30"
+  }
+}

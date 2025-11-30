@@ -1,0 +1,95 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - /app/__pycache__
+    environment:
+      - DEBUG=1
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - DJANGO_SETTINGS_MODULE=myproject.settings
+      - DB_HOST=db
+      - POSTGRES_DB=django_db
+      - POSTGRES_USER=django_user
+      - POSTGRES_PASSWORD=django_password
+    depends_on:
+      db:
+        condition: service_healthy
+    command: python wait_for_db.py
+    env_file:
+      - .env
+      - .env.secrets
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.svelte-kit
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - CHOKIDAR_USEPOLLING=true
+      - CHOKIDAR_INTERVAL=1000
+    command: npm run dev -- --host --force
+    depends_on:
+      - backend
+
+  frontend-webpack:
+    build: ./frontend
+    ports:
+      - "5174:5174"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/webpack-dist
+    environment:
+      - API_URL=http://localhost:8000
+      - WEBPACK_WATCH=true
+      - CHOKIDAR_USEPOLLING=true
+      - CHOKIDAR_INTERVAL=1000
+    command: npm run webpack:dev
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=django_db
+      - POSTGRES_USER=django_user
+      - POSTGRES_PASSWORD=django_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U django_user -d django_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # genemoji:
+  #   # TBD: Emoji generation service
+  #   # Status: Not implemented due to insufficient storage space
+  #   # Description: AI-powered emoji generation for ingredients and recipes
+  #   # Requirements: Large model storage (10GB+), GPU resources
+  #   # build: ./genemoji
+  #   # ports:
+  #   #   - "8080:8080"
+  #   # volumes:
+  #   #   - ./genemoji:/app
+  #   # environment:
+  #   #   - MODEL_PATH=/app/models
+  #   #   - API_URL=http://localhost:8000
+  #   # depends_on:
+  #   #   - backend
+  #   # resources:
+  #   #   limits:
+  #   #     memory: 16G
+  #   #     storage: 50G
+
+volumes:
+  postgres_data:
